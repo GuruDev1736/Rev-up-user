@@ -1,4 +1,4 @@
-import { apiPostNoAuth } from "@/lib/apiClient";
+import { apiPost, apiPostNoAuth } from "@/lib/apiClient";
 
 export const loginUser = async ({ email, password }) => {
   try {
@@ -61,6 +61,17 @@ export const resetPassword = async (email , newPassword) => {
     return await apiPostNoAuth(`/api/forgot-password/reset-password?email=${email}&newPassword=${newPassword}`);
   } catch (error) {
     console.error("Error in resetPassword:", error.message);
+    throw error;
+  }
+};
+
+// Change password while signed in. Sends the login token, so no OTP is needed.
+export const changePassword = async (email, newPassword) => {
+  try {
+    const params = new URLSearchParams({ email, newPassword });
+    return await apiPost(`/api/forgot-password/reset-password?${params}`);
+  } catch (error) {
+    console.error("Error in changePassword:", error.message);
     throw error;
   }
 };

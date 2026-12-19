@@ -4,7 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Container from "@/components/common/Container";
-import { resetPassword } from "@/api/auth";
+import { changePassword } from "@/api/auth";
 import { getUserById, updateUser, uploadProfilePicture } from "@/api/user";
 import { getDigilockerAuthUrl, getDigilockerStatus, getDigilockerDocuments, downloadDigilockerDocument } from "@/api/digilocker";
 import { uploadDocument } from "@/api/upload";
@@ -420,7 +420,7 @@ export default function Profile() {
     }
 
     try {
-      const response = await resetPassword(user.email, newPassword);
+      const response = await changePassword(user.email, newPassword);
       
       if (response.STS === "200") {
         setChangePasswordSuccess("Password changed successfully!");
